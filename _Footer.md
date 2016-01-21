@@ -1,0 +1,1 @@
+&copy; 2015-2016 &middot; [Integratingfactor.com](http://Integratingfactor.com)
