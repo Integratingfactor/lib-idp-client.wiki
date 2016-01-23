@@ -1,10 +1,13 @@
 ## Levels of protection
 
 ### Application level security
+This is the simplest model, here identity and roles of the user are established at the beginning of a session, and then the whole application offering is based on that information for the entire duration of the session. This is most suited for applications that run as client side scripts, e.g., Javascript/UI clients (browser based endpoint apps in Integratingfactor.com framework). We authenticate/authorize user at the beginning, and then send the whole endpoint app script to their browser based on their identity and role.
 
 ### Resource level security
+This model protects access to resources on per request basis. This is most suitable for implementing RBAC on the REST API offerings of the backend services.
 
 ### Method level security
+This model is suited for backend web applications, which interact with a user over an HTTP session. We'll establish identity and roles of the user for the session, and then RBAC checks will be applied individually for each operation as the user interacts with the application. This model provides more fine grain control for web applications, however requires deeper developer expertise and involvement in the application development. This also implies, if developers are not experienced then application security can be compromised.
 
 ## Native Java Applications
 
