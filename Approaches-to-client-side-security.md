@@ -14,6 +14,8 @@ This model is suited for backend web applications, which interact with a user ov
 ### Classic spring security model
 This approach is good when developer is familiar with spring security model, and they want to customize security based on specific url patterns, exposing some parts of application un-restricted, while other parts restricted.
 
+> One of the caveats of spring security framework is that CSRF protection filter checks for `_csrf` token in any `POST` method, which is expected for state change (e.g., user login). However, with openid connect authentication, actual login happens at the IDP service, and then it redirects with credentials which translates into a `GET` request. Therefore, we need to design a message flow and corresponding url mappings with these considerations.
+
 While this approach is more flexible, it is also more challenging to provide a reliable and consistent client library. In fact, since developers that choose this approach would already be experienced and hence want to implement their own security configurations based on application needs. Hence, for this option, we'll focus on documenting the IDP APIs and OpenID Connect authentication flow in detail, and let the developers choose their own implementation on client side against a set of well documented APIs and flows.
 
 ### Filter based webapp security model
